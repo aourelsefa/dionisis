@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 
 import "styles/globals.css";
+import CookieConsent from "components/CookieConsent";
 
 const roboto = Roboto({
   weight: ["300", "400", "500", "700"],
@@ -37,7 +38,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
-      <body className={`${roboto.className} bg-white text-navy-900 min-h-screen antialiased`}>{children}</body>
+      <body className={`${roboto.className} bg-white text-navy-900 min-h-screen antialiased`}>
+        {children}
+        <CookieConsent />
+      </body>
     </html>
   );
 }

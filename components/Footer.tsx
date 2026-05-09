@@ -1,16 +1,106 @@
-const Footer = () => {
+import Link from "next/link";
+
+const PHONE = "6973058823";
+const PHONE_HREF = `tel:+30${PHONE.replace(/\s/g, "")}`;
+
+const MAPS_QUERY = encodeURIComponent("Τρικάλων 35, Αμπελόκηποι, Αθήνα");
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`;
+
+const quickLinks = [
+  { href: "/#services", label: "Υπηρεσίες" },
+  { href: "/#why", label: "Γιατί εμάς" },
+  { href: "/#gallery", label: "Φωτογραφίες" },
+  { href: "/#contact", label: "Επικοινωνία" },
+];
+
+const serviceLinks = [
+  { href: "/yphresies/amesh-apokatastash-ydraulikwn-vlavwn", label: "Άμεση αποκατάσταση βλαβών" },
+  { href: "/yphresies/entopismos-epidiorthwsh-diarrown", label: "Εντοπισμός διαρροών" },
+  { href: "/yphresies/hliakoi-thermosifwnes-egkatastash-episkeyh", label: "Ηλιακοί θερμοσίφωνες" },
+  { href: "/yphresies/anakainiseis-mpaniou-loytrou", label: "Ανακαινίσεις μπάνιου" },
+];
+
+export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-navy-100 bg-white py-8 text-navy-600">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center text-sm sm:flex-row sm:px-6 sm:text-left lg:px-8">
-        <p>
-          © {currentYear} ΜΕΡΑΚΛΗΣ ΥΔΡΑΥΛΙΚΟΣ · Υδραυλικός Αθήνα
-        </p>
-        <p className="text-navy-500">Τρικάλων 35, Αμπελόκηποι · Τηλ. 6973058823</p>
+    <footer className="border-t border-navy-100 bg-white text-navy-700">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Link href="/" className="text-lg font-extrabold tracking-tight text-navy-900">
+              ΜΕΡΑΚΛΗΣ ΥΔΡΑΥΛΙΚΟΣ
+            </Link>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-navy-600">
+              Υδραυλικές εργασίες στην Αθήνα με συνέπεια και καθαρές λύσεις. Από έκτακτες βλάβες και διαρροές έως ηλιακούς θερμοσίφωνες,
+              συνδέσεις ΕΥΔΑΠ και ανακαινίσεις μπάνιου.
+            </p>
+
+            <div className="mt-6 grid gap-3 text-sm">
+              <a href={PHONE_HREF} className="inline-flex items-center gap-2 font-semibold text-navy-900 hover:underline">
+                Τηλ. {PHONE}
+              </a>
+              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-navy-700 hover:underline">
+                Τρικάλων 35, Αμπελόκηποι (Άνοιγμα στον χάρτη)
+              </a>
+              <p className="text-navy-600">
+                Ωράριο: Δευ–Παρ 08:00–20:00 · Σάβ 08:00–15:00
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-3">
+            <h2 className="text-sm font-bold tracking-wide text-navy-900">Γρήγορο μενού</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              {quickLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-navy-700 hover:text-navy-900 hover:underline">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-4">
+            <h2 className="text-sm font-bold tracking-wide text-navy-900">Δημοφιλείς υπηρεσίες</h2>
+            <ul className="mt-4 space-y-2 text-sm">
+              {serviceLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-navy-700 hover:text-navy-900 hover:underline">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-2">
+                <a href="/#services" className="text-sm font-semibold text-navy-900 hover:underline">
+                  Όλες οι υπηρεσίες →
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-4 border-t border-navy-100 pt-6 text-sm text-navy-600 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <p>© {currentYear} ΜΕΡΑΚΛΗΣ ΥΔΡΑΥΛΙΚΟΣ · Υδραυλικός Αθήνα</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              <Link href="/privacy" className="hover:text-navy-900 hover:underline">
+                Πολιτική Απορρήτου
+              </Link>
+              <Link href="/cookies" className="hover:text-navy-900 hover:underline">
+                Πολιτική Cookies
+              </Link>
+            </div>
+          </div>
+          <p className="text-navy-600">
+            Developed by <span aria-hidden>♥</span> from{" "}
+            <a href="https://sefaweb.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-navy-900 hover:underline">
+              SEFAWEB
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

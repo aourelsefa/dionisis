@@ -7,9 +7,7 @@ const PHONE_HREF = `tel:+30${PHONE.replace(/\s/g, "")}`;
 const navItems = [
   { href: "#services", label: "Υπηρεσίες" },
   { href: "#why", label: "Γιατί εμάς" },
-  { href: "#about", label: "Σχετικά" },
   { href: "#gallery", label: "Φωτογραφίες" },
-  { href: "#testimonials", label: "Αξιολογήσεις" },
   { href: "#contact", label: "Επικοινωνία" },
 ];
 

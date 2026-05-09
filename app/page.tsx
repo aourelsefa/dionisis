@@ -2,7 +2,6 @@ import Header from "components/Header";
 import Hero from "components/Hero";
 import ServicesSection from "components/ServicesSection";
 import WhyChooseSection from "components/WhyChooseSection";
-import AboutTrustSection from "components/AboutTrustSection";
 import GallerySection from "components/GallerySection";
 import Reviews from "components/Reviews";
 import CallToActionSection from "components/CallToActionSection";
@@ -17,7 +16,6 @@ export default function Page() {
         <Hero />
         <ServicesSection />
         <WhyChooseSection />
-        <AboutTrustSection />
         <GallerySection />
         <Reviews />
         <CallToActionSection />

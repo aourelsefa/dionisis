@@ -1,51 +1,5 @@
-import {
-  FaBolt,
-  FaBurn,
-  FaShower,
-  FaTint,
-  FaTools,
-  FaWater,
-  FaNetworkWired,
-} from "react-icons/fa";
 import ServiceCard from "./ServiceCard";
-
-const services = [
-  {
-    icon: FaBolt,
-    title: "Άμεση Αποκατάσταση Υδραυλικών Βλαβών",
-    description: "Επέμβαση γρήγορα και με ασφάλεια για έκτακτα προβλήματα σε σωληνώσεις και εξαρτήματα.",
-  },
-  {
-    icon: FaNetworkWired,
-    title: "Σύνδεση με Δίκτυο ΕΥΔΑΠ",
-    description: "Νόμιμες συνδέσεις και διαδικασίες με το δίκτυο ύδρευσης, με σωστή τεκμηρίωση.",
-  },
-  {
-    icon: FaBurn,
-    title: "Ηλιακοί Θερμοσίφωνες – Εγκατάσταση & Επισκευή",
-    description: "Τοποθέτηση, συντήρηση και επισκευή ηλιακών συστημάτων για σταθερή απόδοση.",
-  },
-  {
-    icon: FaTools,
-    title: "Συνδέσεις Πλυντηρίων Ρούχων / Πιάτων",
-    description: "Σωστή σύνδεση πλυντηρίων με αποχέτευση και παροχές, χωρίς διαρροές και κραδασμούς.",
-  },
-  {
-    icon: FaShower,
-    title: "Ανακαινίσεις Μπάνιου / Λουτρού",
-    description: "Ολοκληρωμένες παρεμβάσεις για λειτουργικό και καθαρό αποτέλεσμα στο μπάνιο σας.",
-  },
-  {
-    icon: FaWater,
-    title: "Αλλαγή Μπαταριών Μπάνιου / Κουζίνας",
-    description: "Αντικατάσταση μπαταριών και εξαρτημάτων με ποιοτικά υλικά και προσεκτική τοποθέτηση.",
-  },
-  {
-    icon: FaTint,
-    title: "Εντοπισμός & Επιδιόρθωση Διαρροών",
-    description: "Εντοπισμός διαρροών και μόνιμες επισκευές ώστε να αποφύγετε φθορές και λογαριασμούς νερού.",
-  },
-];
+import { SERVICES } from "lib/services";
 
 export default function ServicesSection() {
   return (
@@ -61,8 +15,14 @@ export default function ServicesSection() {
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <ServiceCard key={service.title} {...service} />
+          {SERVICES.map((service) => (
+            <ServiceCard
+              key={service.slug}
+              icon={service.icon}
+              title={service.title}
+              description={service.shortDescription}
+              href={`/yphresies/${service.slug}`}
+            />
           ))}
         </div>
       </div>

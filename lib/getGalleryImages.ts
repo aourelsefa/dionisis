@@ -44,3 +44,20 @@ export function getGalleryImagePaths(): string[] {
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
     .map((name) => `/${name.replace(/\\/g, "/")}`);
 }
+
+/**
+ * Returns public URLs for images inside /public/fp.
+ */
+export function getFrontPageImagePaths(): string[] {
+  const fpDir = path.join(process.cwd(), "public", "fp");
+  if (!fs.existsSync(fpDir)) {
+    return [];
+  }
+
+  return fs
+    .readdirSync(fpDir)
+    .filter((name) => !name.startsWith("."))
+    .filter((name) => IMAGE_EXT.test(name))
+    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
+    .map((name) => `/fp/${name.replace(/\\/g, "/")}`);
+}
