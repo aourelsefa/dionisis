@@ -7,10 +7,11 @@ export const metadata: Metadata = {
   title: "Πολιτική Cookies | ΜΕΡΑΚΛΗΣ ΥΔΡΑΥΛΙΚΟΣ",
   description: "Ενημέρωση για τη χρήση cookies και τεχνολογιών αποθήκευσης στο site ΜΕΡΑΚΛΗΣ ΥΔΡΑΥΛΙΚΟΣ.",
   robots: { index: true, follow: true },
+  alternates: { canonical: "/cookies" },
 };
 
 export default function CookiesPage() {
-  const updatedAt = "2026-05-07";
+  const updatedAt = "2026-07-25";
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
@@ -33,22 +34,27 @@ export default function CookiesPage() {
               <section>
                 <h2 className="text-2xl font-bold tracking-tight text-navy-900">Απαραίτητα (Essential)</h2>
                 <p className="mt-4 leading-relaxed text-navy-700">
-                  Αυτά είναι απαραίτητα για βασικές λειτουργίες. Στο παρόν site, χρησιμοποιούμε αποθήκευση μόνο για να θυμόμαστε την
-                  επιλογή σας σχετικά με τη συγκατάθεση cookies.
+                  Απαραίτητα για βασικές λειτουργίες. Στο παρόν site χρησιμοποιούμε αποθήκευση για να θυμόμαστε την επιλογή σας σχετικά
+                  με τη συγκατάθεση.
                 </p>
                 <ul className="mt-4 list-disc pl-5 text-navy-700">
                   <li>
                     <span className="font-semibold">cookieConsent</span> (localStorage): αποθηκεύει την επιλογή “Αποδοχή” ή “Απόρριψη”
-                    για την εμφάνιση του banner.
+                    για την εμφάνιση του banner και για το αν επιτρέπεται ο ενσωματωμένος χάρτης.
                   </li>
                 </ul>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold tracking-tight text-navy-900">Προαιρετικά (Analytics/Marketing)</h2>
+                <h2 className="text-2xl font-bold tracking-tight text-navy-900">Προαιρετικά (τρίτα μέρη)</h2>
                 <p className="mt-4 leading-relaxed text-navy-700">
-                  Αυτή τη στιγμή δεν χρησιμοποιούμε analytics ή marketing cookies. Αν προστεθούν στο μέλλον, θα ενεργοποιούνται μόνο
-                  μετά από ρητή συγκατάθεση.
+                  Δεν χρησιμοποιούμε analytics ή marketing cookies αυτή τη στιγμή. Αν επιλέξετε «Αποδοχή» ή πατήσετε «Εμφάνιση
+                  χάρτη», φορτώνεται ενσωματωμένο <span className="font-semibold">Google Maps</span>, το οποίο μπορεί να θέσει δικά
+                  του cookies / να επεξεργαστεί τεχνικά δεδομένα σύμφωνα με την πολιτική της Google.
+                </p>
+                <p className="mt-4 leading-relaxed text-navy-700">
+                  Με «Απόρριψη» ο χάρτης δεν φορτώνει. Μπορείτε πάντα να ανοίξετε τη διεύθυνση σε νέο παράθυρο μέσω του συνδέσμου
+                  «Άνοιγμα στο Google Maps».
                 </p>
               </section>
 
@@ -67,4 +73,3 @@ export default function CookiesPage() {
     </div>
   );
 }
-

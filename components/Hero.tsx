@@ -28,30 +28,30 @@ export default function Hero() {
           id="hero-heading"
           className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-white drop-shadow-sm sm:text-4xl md:text-5xl"
         >
-          Υδραυλικός στην Αθήνα – Άμεση Εξυπηρέτηση
+          Υδραυλικός στην Αθήνα – Αμπελόκηποι & ευρύτερη περιοχή
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/95 sm:text-xl">
-          Η ομάδα μας προσφέρει εξειδικευμένες υδραυλικές υπηρεσίες σε ιδιώτες και επιχειρήσεις σε όλη την Αθήνα,
-          καλύπτοντας υπεύθυνα κάθε σας ανάγκη.
+          Η ομάδα μας προσφέρει εξειδικευμένες υδραυλικές υπηρεσίες σε ιδιώτες και επιχειρήσεις στην Αθήνα, με βάση τους
+          Αμπελόκηπους, καλύπτοντας υπεύθυνα κάθε σας ανάγκη.
         </p>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/85">
           Συνδυάζουμε το προσωπικό μεράκι του έμπειρου τεχνικού με σύγχρονο εξοπλισμό, προσφέροντας οριστικές λύσεις σε
-          κάθε υδραυλικό πρόβλημα.
+          κάθε υδραυλικό πρόβλημα. Για επείγοντα εντός και εκτός ωραρίου, επικοινωνήστε τηλεφωνικά.
         </p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
           <a
             href={PHONE_HREF}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-base font-semibold text-navy-900 shadow-md transition hover:bg-navy-50"
           >
-            <FaPhone className="h-5 w-5" aria-hidden />
             Κάλεσε Τώρα
+            <FaPhone className="h-5 w-5" aria-hidden />
           </a>
           <Link
-            href="#contact"
+            href="/epikoinonia"
             className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/90 bg-white/10 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
           >
             <FaRegClipboard className="h-5 w-5" aria-hidden />
-            Ζήτα Εκτίμηση
+            Ζητήστε Εκτίμηση
           </Link>
         </div>
       </div>

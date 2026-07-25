@@ -108,14 +108,7 @@ export default function GalleryCarousel({ images }: { images: GalleryImage[] }) 
           <span aria-hidden>‹</span>
         </button>
 
-        <div
-          ref={emblaRef}
-          className="overflow-hidden"
-          style={{
-            WebkitMaskImage: "linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%)",
-            maskImage: "linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%)",
-          }}
-        >
+        <div ref={emblaRef} className="gallery-mask overflow-hidden">
           <div className="-ml-4 flex touch-pan-y">
             {renderedSlides.map((img, index) => {
               // With loop enabled and duplication for small sets,
@@ -124,18 +117,14 @@ export default function GalleryCarousel({ images }: { images: GalleryImage[] }) 
               return (
                 <div
                   key={`${img.src}-${index}`}
-                  className="pl-4"
-                  style={{
-                    flex: "0 0 auto",
-                    width: "min(520px, 44vw)",
-                  }}
+                  className="w-[min(520px,85vw)] shrink-0 grow-0 basis-[min(520px,85vw)] pl-4 sm:w-[min(520px,44vw)] sm:basis-[min(520px,44vw)]"
                 >
                   <button
                     type="button"
                     onClick={() => openModal(wrapIndex(index, images.length))}
                     className={[
                       "group relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-white/5",
-                      "aspect-[4/3] shadow-sm transition",
+                      "aspect-[3/4] shadow-sm transition sm:aspect-[4/3]",
                       isSelected ? "opacity-100" : showPeeks ? "opacity-60 hover:opacity-90" : "opacity-100",
                     ].join(" ")}
                   >
@@ -144,8 +133,7 @@ export default function GalleryCarousel({ images }: { images: GalleryImage[] }) 
                       alt={img.alt}
                       fill
                       className="object-cover transition duration-300 group-hover:scale-[1.02]"
-                      sizes="(max-width: 640px) 92vw, 44vw"
-                      priority={index < 2}
+                      sizes="(max-width: 640px) 85vw, 44vw"
                     />
                   </button>
                 </div>
@@ -184,7 +172,7 @@ export default function GalleryCarousel({ images }: { images: GalleryImage[] }) 
               type="button"
               onClick={closeModal}
               aria-label="Κλείσιμο"
-              className="absolute -top-3 right-0 rounded-full border border-white/15 bg-black/60 px-4 py-2 text-sm font-medium text-white backdrop-blur transition hover:bg-black/80"
+              className="absolute top-2 right-2 rounded-full border border-white/15 bg-black/60 px-4 py-2 text-sm font-medium text-white backdrop-blur transition hover:bg-black/80 sm:-top-3 sm:right-0"
             >
               Κλείσιμο
             </button>

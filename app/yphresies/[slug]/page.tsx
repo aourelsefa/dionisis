@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import Header from "components/Header";
 import Footer from "components/Footer";
 import { getServiceBySlug, SERVICES } from "lib/services";
+import { NAP } from "lib/nap";
+import { getSiteUrl } from "lib/site";
 
 type PageProps = {
   params: { slug: string };
@@ -19,6 +22,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
   if (!service) return {};
 
   const canonicalPath = `/yphresies/${service.slug}`;
+  const imageAlt = service.heroImageAlt || service.title;
 
   return {
     title: service.seo.title,
@@ -31,7 +35,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
       locale: "el_GR",
       type: "article",
       url: canonicalPath,
-      images: service.heroImageSrc ? [{ url: service.heroImageSrc }] : undefined,
+      images: service.heroImageSrc
+        ? [{ url: service.heroImageSrc, alt: imageAlt }]
+        : [{ url: "/hero.jpg", alt: imageAlt }],
     },
   };
 }
@@ -40,17 +46,48 @@ export default function ServicePage({ params }: PageProps) {
   const service = getServiceBySlug(params.slug);
   if (!service) notFound();
 
+  const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/yphresies/${service.slug}`;
+  const related = (service.related || [])
+    .map((slug) => getServiceBySlug(slug))
+    .filter(Boolean) as typeof SERVICES;
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    description: service.seo.description,
-    areaServed: "Athens, Greece",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "ΜΕΡΑΚΛΗΣ ΥΔΡΑΥΛΙΚΟΣ",
-      telephone: "+306973058823",
-    },
+    "@graph": [
+      {
+        "@type": "Service",
+        name: service.title,
+        description: service.seo.description,
+        url: pageUrl,
+        areaServed: "Athens, Greece",
+        provider: {
+          "@type": "Plumber",
+          name: NAP.brand,
+          telephone: NAP.phoneE164,
+          url: siteUrl,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: service.content.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Αρχική", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Υπηρεσίες", item: `${siteUrl}/yphresies` },
+          { "@type": "ListItem", position: 3, name: service.title, item: pageUrl },
+        ],
+      },
+    ],
   };
 
   return (
@@ -72,7 +109,7 @@ export default function ServicePage({ params }: PageProps) {
                   /
                 </li>
                 <li>
-                  <a href="/#services" className="hover:underline">
+                  <a href="/yphresies" className="hover:underline">
                     Υπηρεσίες
                   </a>
                 </li>
@@ -88,18 +125,18 @@ export default function ServicePage({ params }: PageProps) {
                 <h1 className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">{service.title}</h1>
                 <p className="mt-4 text-lg leading-relaxed text-navy-700">{service.content.intro}</p>
 
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <a
-                    href="/#contact"
-                    className="inline-flex items-center justify-center rounded-lg bg-navy-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800"
+                    href="/epikoinonia"
+                    className="inline-flex w-full items-center justify-center rounded-lg bg-navy-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800 sm:w-auto"
                   >
                     Ζητήστε προσφορά / ραντεβού
                   </a>
                   <a
-                    href="tel:+306973058823"
-                    className="inline-flex items-center justify-center rounded-lg border border-navy-200 bg-white px-5 py-3 text-sm font-semibold text-navy-900 shadow-sm transition hover:bg-navy-50"
+                    href={NAP.phoneHref}
+                    className="inline-flex w-full items-center justify-center rounded-lg border border-navy-200 bg-white px-5 py-3 text-sm font-semibold text-navy-900 shadow-sm transition hover:bg-navy-50 sm:w-auto"
                   >
-                    Καλέστε: 6973058823
+                    Καλέστε: {NAP.phoneDisplay}
                   </a>
                 </div>
               </div>
@@ -109,7 +146,7 @@ export default function ServicePage({ params }: PageProps) {
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-navy-100 bg-navy-50 shadow-sm">
                     <Image
                       src={service.heroImageSrc}
-                      alt={`Εικόνα για: ${service.title}`}
+                      alt={service.heroImageAlt || service.title}
                       fill
                       className="object-cover"
                       sizes="(max-width: 1024px) 100vw, 40vw"
@@ -131,7 +168,7 @@ export default function ServicePage({ params }: PageProps) {
                     <section key={section.heading} className="mt-10 first:mt-0">
                       <h2 className="text-2xl font-bold tracking-tight text-navy-900">{section.heading}</h2>
                       {section.paragraphs.map((p) => (
-                        <p key={p} className="mt-4 text-navy-700 leading-relaxed">
+                        <p key={p} className="mt-4 leading-relaxed text-navy-700">
                           {p}
                         </p>
                       ))}
@@ -162,7 +199,7 @@ export default function ServicePage({ params }: PageProps) {
                             –
                           </span>
                         </summary>
-                        <p className="mt-3 text-navy-700 leading-relaxed">{faq.a}</p>
+                        <p className="mt-3 leading-relaxed text-navy-700">{faq.a}</p>
                       </details>
                     ))}
                   </div>
@@ -170,25 +207,42 @@ export default function ServicePage({ params }: PageProps) {
               </article>
 
               <aside className="lg:col-span-4">
-                <div className="sticky top-24 rounded-2xl border border-navy-100 bg-navy-50/50 p-6">
-                  <h2 className="text-lg font-bold text-navy-900">Χρειάζεστε υδραυλικό στην Αθήνα;</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-navy-700">
-                    Εξηγούμε καθαρά τι χρειάζεται, προτείνουμε πρακτικές λύσεις και προχωράμε με συνέπεια στην εργασία.
-                  </p>
-                  <div className="mt-5 flex flex-col gap-3">
-                    <a
-                      href="/#contact"
-                      className="inline-flex items-center justify-center rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800"
-                    >
-                      Επικοινωνία
-                    </a>
-                    <a
-                      href="/#gallery"
-                      className="inline-flex items-center justify-center rounded-lg border border-navy-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 shadow-sm transition hover:bg-navy-50"
-                    >
-                      Δείτε φωτογραφίες έργων
-                    </a>
+                <div className="sticky top-24 space-y-6">
+                  <div className="rounded-2xl border border-navy-100 bg-navy-50/50 p-6">
+                    <h2 className="text-lg font-bold text-navy-900">Χρειάζεστε υδραυλικό στην Αθήνα;</h2>
+                    <p className="mt-3 text-sm leading-relaxed text-navy-700">
+                      Εξηγούμε καθαρά τι χρειάζεται, προτείνουμε πρακτικές λύσεις και προχωράμε με συνέπεια στην εργασία.
+                    </p>
+                    <div className="mt-5 flex flex-col gap-3">
+                      <a
+                        href="/epikoinonia"
+                        className="inline-flex items-center justify-center rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800"
+                      >
+                        Επικοινωνία
+                      </a>
+                      <a
+                        href="/#gallery"
+                        className="inline-flex items-center justify-center rounded-lg border border-navy-200 bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 shadow-sm transition hover:bg-navy-50"
+                      >
+                        Δείτε φωτογραφίες έργων
+                      </a>
+                    </div>
                   </div>
+
+                  {related.length > 0 ? (
+                    <div className="rounded-2xl border border-navy-100 bg-white p-6">
+                      <h2 className="text-lg font-bold text-navy-900">Σχετικές υπηρεσίες</h2>
+                      <ul className="mt-4 space-y-2 text-sm">
+                        {related.map((item) => (
+                          <li key={item.slug}>
+                            <Link href={`/yphresies/${item.slug}`} className="text-navy-700 hover:text-navy-900 hover:underline">
+                              {item.title}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
                 </div>
               </aside>
             </div>
@@ -199,4 +253,3 @@ export default function ServicePage({ params }: PageProps) {
     </div>
   );
 }
-

@@ -44,12 +44,12 @@ export default function Reviews() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <h2 id="reviews-heading" className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
-          Αξιολογήσεις Πελατών
+          Τι λένε οι πελάτες μας
         </h2>
         <p className="mt-4 max-w-2xl text-lg text-navy-600">
-          Πραγματικά σχόλια από ανθρώπους που μας εμπιστεύτηκαν για υδραυλικές εργασίες στην Αθήνα.
+          Ενδεικτικά σχόλια από πελάτες σε Αθήνα και Αμπελόκηπους. Για περισσότερες αξιολογήσεις, αναζητήστε μας στο Google.
         </p>
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {defaultReviews.map((review, index) => (
             <Review key={index} {...review} />
           ))}

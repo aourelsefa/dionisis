@@ -8,10 +8,11 @@ export const metadata: Metadata = {
   description:
     "Πολιτική απορρήτου και ενημέρωση για την επεξεργασία προσωπικών δεδομένων (GDPR) για το site ΜΕΡΑΚΛΗΣ ΥΔΡΑΥΛΙΚΟΣ.",
   robots: { index: true, follow: true },
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
-  const updatedAt = "2026-05-07";
+  const updatedAt = "2026-07-25";
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
@@ -68,8 +69,8 @@ export default function PrivacyPage() {
                     GDPR).
                   </li>
                   <li>
-                    <span className="font-semibold">Συγκατάθεση</span> για οποιαδήποτε προαιρετική τεχνολογία (π.χ. analytics cookies),
-                    εφόσον ενεργοποιηθεί στο μέλλον (άρθρο 6(1)(a) GDPR).
+                    <span className="font-semibold">Συγκατάθεση</span> για προαιρετικές τεχνολογίες τρίτων (π.χ. ενσωματωμένο Google
+                    Maps) και για τυχόν μελλοντικά analytics cookies (άρθρο 6(1)(a) GDPR).
                   </li>
                 </ul>
               </section>
@@ -78,8 +79,14 @@ export default function PrivacyPage() {
                 <h2 className="text-2xl font-bold tracking-tight text-navy-900">Διαβιβάσεις & τρίτοι</h2>
                 <p className="mt-4 leading-relaxed text-navy-700">
                   Δεν πουλάμε δεδομένα και δεν τα μοιραζόμαστε για διαφημιστικούς σκοπούς. Ενδέχεται να χρησιμοποιούνται τεχνικοί
-                  πάροχοι φιλοξενίας/υποδομής για τη λειτουργία του website. Σε κάθε περίπτωση επιδιώκουμε ελάχιστη πρόσβαση και
-                  κατάλληλα μέτρα ασφαλείας.
+                  πάροχοι φιλοξενίας/υποδομής για τη λειτουργία του website.
+                </p>
+                <p className="mt-4 leading-relaxed text-navy-700">
+                  Αν επιλέξετε «Αποδοχή» στο banner ή «Εμφάνιση χάρτη», φορτώνεται ενσωματωμένος χάρτης της{" "}
+                  <span className="font-semibold">Google Maps</span>. Σε αυτή την περίπτωση η Google μπορεί να επεξεργαστεί τεχνικά
+                  δεδομένα (π.χ. IP, στοιχεία συσκευής/περιήγησης) σύμφωνα με την πολιτική της. Τα δεδομένα ενδέχεται να διαβιβαστούν
+                  εκτός ΕΟΧ υπό τους όρους της Google. Χωρίς συγκατάθεση ο χάρτης δεν φορτώνει· μπορείτε να ανοίξετε τη διεύθυνση σε
+                  νέο παράθυρο μέσω συνδέσμου προς το Google Maps.
                 </p>
               </section>
 
@@ -87,7 +94,8 @@ export default function PrivacyPage() {
                 <h2 className="text-2xl font-bold tracking-tight text-navy-900">Διατήρηση δεδομένων</h2>
                 <p className="mt-4 leading-relaxed text-navy-700">
                   Διατηρούμε τα δεδομένα μόνο για όσο χρειάζεται για τον σκοπό που συλλέχθηκαν ή για όσο απαιτείται από την ισχύουσα
-                  νομοθεσία. Τα τεχνικά logs διατηρούνται για περιορισμένο χρονικό διάστημα για λόγους ασφάλειας/διάγνωσης.
+                  νομοθεσία. Τα τεχνικά logs διατηρούνται για περιορισμένο χρονικό διάστημα για λόγους ασφάλειας/διάγνωσης. Η επιλογή
+                  συγκατάθεσης cookies αποθηκεύεται τοπικά στον browser σας (localStorage).
                 </p>
               </section>
 
@@ -121,4 +129,3 @@ export default function PrivacyPage() {
     </div>
   );
 }
-

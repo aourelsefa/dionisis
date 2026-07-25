@@ -7,11 +7,14 @@ export default function ServicesSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h2 id="services-heading" className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
-            Υπηρεσίες
+            Υδραυλικές υπηρεσίες στην Αθήνα
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-navy-600">
             Πλήρης κάλυψη υδραυλικών αναγκών για κατοικίες και επαγγελματικούς χώρους στην Αθήνα – από την έκτακτη βλάβη
-            έως την πλήρη ανακαίνιση.
+            έως την πλήρη ανακαίνιση.{" "}
+            <a href="/yphresies" className="font-semibold text-navy-900 hover:underline">
+              Όλες οι υπηρεσίες
+            </a>
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
